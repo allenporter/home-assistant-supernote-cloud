@@ -13,8 +13,8 @@ from homeassistant.components.media_source import (
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.typing import ClientSessionGenerator
 from supernote.client.exceptions import ApiException
 from supernote.models.base import BooleanEnum
 from supernote.models.file_web import FilePathQueryVO, PngPageVO, PngVO, UserFileVO

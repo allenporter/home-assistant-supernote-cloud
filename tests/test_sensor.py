@@ -7,7 +7,7 @@ from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import UnitOfInformation
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from supernote.client.exceptions import ApiException, UnauthorizedException
 from supernote.models.file_device import AllocationVO, CapacityLocalVO
 

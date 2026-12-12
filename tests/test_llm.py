@@ -8,7 +8,7 @@ from homeassistant.components import llm as llm_component
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.helpers import llm
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 from supernote.client.exceptions import UnauthorizedException
 from supernote.models.extended import (
     PageTranscriptVO,
