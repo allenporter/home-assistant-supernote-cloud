@@ -99,11 +99,11 @@ class SupernoteCloudConfigFlowHandler(ConfigFlow, domain=DOMAIN):
                 try:
                     login_client = self._async_get_login_client()
                     await login_client.request_sms_code(self._username)
-                except (ApiException, SupernoteException):
+                except ApiException, SupernoteException:
                     errors["base"] = "api_error"
                 else:
                     return await self.async_step_sms()
-            except (ApiException, SupernoteException):
+            except ApiException, SupernoteException:
                 errors["base"] = "api_error"
 
         return self.async_show_form(
@@ -151,7 +151,7 @@ class SupernoteCloudConfigFlowHandler(ConfigFlow, domain=DOMAIN):
                     self._sms_timestamp,
                 )
                 return await self._async_create_supernote_entry(access_token)
-            except (ApiException, SupernoteException):
+            except ApiException, SupernoteException:
                 errors["base"] = "invalid_auth"
 
         return self.async_show_form(
