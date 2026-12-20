@@ -290,7 +290,7 @@ class SupernoteCloudMediaSource(MediaSource):
                     identifier = SupernoteIdentifier.of(item.identifier)
                     entry = self._async_config_entry(identifier.config_entry_id)
                     entry.async_start_reauth(self.hass)
-                except (ValueError, BrowseError):
+                except ValueError, BrowseError:
                     pass
             raise BrowseError("Authentication failed") from err
 
@@ -348,9 +348,9 @@ class SupernoteCloudMediaSource(MediaSource):
                         if path_info.path
                         else f"Folder {identifier.media_id}"
                     )
-                except (ConfigEntryAuthFailed, UnauthorizedException):
+                except ConfigEntryAuthFailed, UnauthorizedException:
                     raise
-                except (ApiException, HomeAssistantError):
+                except ApiException, HomeAssistantError:
                     name = f"Folder {identifier.media_id}"
 
                 source = _build_folder(
@@ -364,7 +364,7 @@ class SupernoteCloudMediaSource(MediaSource):
                 folder_contents_vo = await sn.web.list_query(
                     directory_id=identifier.media_id, page_size=100
                 )
-            except (ConfigEntryAuthFailed, UnauthorizedException):
+            except ConfigEntryAuthFailed, UnauthorizedException:
                 raise
             except (ApiException, HomeAssistantError) as err:
                 raise BrowseError(f"Failed to fetch folder contents: {err}") from err
@@ -411,7 +411,7 @@ class SupernoteCloudMediaSource(MediaSource):
             parent_folder_contents_vo = await sn.web.list_query(
                 directory_id=parent_folder_id, page_size=100
             )
-        except (ConfigEntryAuthFailed, UnauthorizedException):
+        except ConfigEntryAuthFailed, UnauthorizedException:
             raise
         except (ApiException, HomeAssistantError) as err:
             raise BrowseError(f"Failed to fetch parent folder contents: {err}") from err
@@ -440,7 +440,7 @@ class SupernoteCloudMediaSource(MediaSource):
             # PngPageVO has url.
             page_count = len(conversion_res.png_page_vo_list)
             page_names = [f"Page {i + 1}" for i in range(page_count)]
-        except (ConfigEntryAuthFailed, UnauthorizedException):
+        except ConfigEntryAuthFailed, UnauthorizedException:
             raise
         except (ApiException, HomeAssistantError) as err:
             raise BrowseError(f"Failed to get note info: {err}") from err

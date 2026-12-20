@@ -72,7 +72,7 @@ def _ms_to_datetime(ms: int | None) -> dt.datetime | None:
         return None
     try:
         return dt.datetime.fromtimestamp(ms / 1000.0, tz=dt_util.UTC)
-    except (OverflowError, OSError, ValueError):
+    except OverflowError, OSError, ValueError:
         return None
 
 
